@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nAdd ETF grid trading strategy design document\n\n完成恒生医疗ETF（513060）网格交易策略系统的详细设计，包括：\n- 单体模块化架构设计\n- 7个核心模块的接口定义\n- 配置文件结构\n- 数据流程和错误处理策略\n- 回测和参数优化程序设计\n\n🤖 Generated with [Claude Code]\\(https://claude.com/claude-code\\)\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+# 策略名称
+strategy_name: "恒生医疗ETF网格交易策略"
+
+# 目标标的
+symbol: "513060"
+symbol_name: "恒生医疗ETF"
+
+# 网格配置
+grid:
+  # 网格类型：symmetric(对称) / asymmetric(非对称)
+  type: symmetric
+
+  # 对称网格配置
+  levels:
+    - threshold: -2.0    # 跌2%
+      action: buy        # 买入
+      position_pct: 25   # 使用可用资金的25%
+
+    - threshold: -1.0    # 跌1%
+      action: buy
+      position_pct: 20
+
+    - threshold: -0.5    # 跌0.5%
+      action: buy
+      position_pct: 15
+
+    - threshold: 0.5     # 涨0.5%
+      action: sell       # 卖出
+      position_pct: 15   # 卖出持仓的15%
+
+    - threshold: 1.0     # 涨1%
+      action: sell
+      position_pct: 20
+
+    - threshold: 2.0     # 涨2%
+      action: sell
+      position_pct: 25
+
+# 交易时间限制（避免开盘和尾盘）
+trading_time:
+  start: "09:35"  # 开盘后5分钟
+  end: "14:55"    # 收盘前5分钟

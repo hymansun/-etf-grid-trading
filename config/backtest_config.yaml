@@ -1,0 +1,20 @@
+# 回测时间范围
+backtest:
+  start_date: "2024-01-01"
+  end_date: "2025-12-31"
+
+# 初始资金
+initial_capital: 100000
+
+# 交易成本
+costs:
+  commission_rate: 0.00025     # 佣金费率 万2.5
+  commission_min: 5            # 最低佣金 5元
+  transfer_fee_rate: 0.00002   # 过户费 万0.2
+  slippage_rate: 0.0001        # 滑点 万1
+
+# 数据配置
+data:
+  frequency: "1min"            # 数据频率
+  cache_enabled: true          # 启用缓存
+  cache_days: 7                # 缓存有效期（天）
