@@ -1,0 +1,43 @@
+[project]
+name = "etf-grid-trading"
+version = "0.1.0"
+description = "恒生医疗ETF网格交易策略回测系统"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "ETF Grid Trading Team"}
+]
+keywords = ["etf", "grid-trading", "backtest", "quantitative-trading"]
+
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "akshare>=1.12.0",
+    "pyyaml>=6.0",
+    "matplotlib>=3.7.0",
+    "plotly>=5.18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+etf-backtest = "backtest:main"
+etf-optimize = "optimize:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']

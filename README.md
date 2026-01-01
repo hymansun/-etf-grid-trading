@@ -39,6 +39,20 @@ etf-grid-trading/
 
 ### 1. 安装依赖
 
+本项目使用 [uv](https://github.com/astral-sh/uv) 进行依赖管理，比 pip 更快。
+
+```bash
+# 如果还没有安装 uv，首先安装 uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# 或者使用 pip 安装
+pip install uv
+
+# 同步项目依赖
+uv sync
+```
+
+**传统方式（pip）：**
 ```bash
 pip install -r requirements.txt
 ```
@@ -75,6 +89,10 @@ initial_capital: 100000
 ### 3. 运行回测
 
 ```bash
+# 使用 uv 运行
+uv run python backtest.py
+
+# 或者传统方式
 python backtest.py
 ```
 
@@ -83,6 +101,10 @@ python backtest.py
 ### 4. 参数优化（可选）
 
 ```bash
+# 使用 uv 运行
+uv run python optimize.py
+
+# 或者传统方式
 python optimize.py
 ```
 
