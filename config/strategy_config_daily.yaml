@@ -1,0 +1,44 @@
+# 日线网格交易策略配置
+strategy_name: "恒生医疗ETF网格交易策略（日线）"
+
+# 目标标的
+symbol: "513060"
+symbol_name: "恒生医疗ETF"
+
+# 网格配置（基于实际数据调整）
+grid:
+  # 网格类型：symmetric(对称) / asymmetric(非对称)
+  type: symmetric
+
+  # 网格档位（适合日线波动）
+  levels:
+    # 跌幅档位
+    - threshold: -3.0    # 跌3%（约5%分位数）
+      action: buy
+      position_pct: 30   # 买入30%
+
+    - threshold: -2.0    # 跌2%
+      action: buy
+      position_pct: 25
+
+    - threshold: -1.0    # 跌1%（约25%分位数）
+      action: buy
+      position_pct: 20
+
+    # 涨幅档位
+    - threshold: 1.0     # 涨1%（约75%分位数）
+      action: sell
+      position_pct: 20   # 卖出持仓的20%
+
+    - threshold: 2.0     # 涨2%
+      action: sell
+      position_pct: 25
+
+    - threshold: 3.0     # 涨3%（约95%分位数）
+      action: sell
+      position_pct: 30
+
+# 交易时间限制（日线回测不使用，但保留配置）
+trading_time:
+  start: "09:30"
+  end: "15:00"

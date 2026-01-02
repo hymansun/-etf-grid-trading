@@ -1,0 +1,15 @@
+# Tushare API 配置模板
+# 使用说明：
+# 1. 复制此文件为 tushare_config.yaml
+# 2. 将下面的 token 替换为你的 Tushare Pro token
+# 3. 获取 token: https://tushare.pro/user/token
+
+tushare:
+  token: "YOUR_TUSHARE_TOKEN_HERE"  # 替换为你的 token
+
+# 数据配置
+data:
+  source: "tushare"  # 数据源：tushare 或 akshare
+  frequency: "1min"
+  cache_enabled: true
+  cache_days: 7

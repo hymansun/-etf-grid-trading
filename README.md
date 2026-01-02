@@ -57,7 +57,19 @@ uv sync
 pip install -r requirements.txt
 ```
 
-### 2. 配置策略参数
+### 2. 配置 Tushare（推荐）
+
+如果使用 Tushare 数据源：
+
+```bash
+# 复制配置模板
+cp config/tushare_config.yaml.example config/tushare_config.yaml
+
+# 编辑配置文件，填入你的 Tushare token
+# token 获取地址: https://tushare.pro/user/token
+```
+
+### 3. 配置策略参数
 
 编辑 `config/strategy_config.yaml`：
 
@@ -86,19 +98,23 @@ backtest:
 initial_capital: 100000
 ```
 
-### 3. 运行回测
+### 4. 运行回测
 
+**日线回测（推荐，使用 Tushare）：**
 ```bash
-# 使用 uv 运行
-uv run python backtest.py
+# 使用日线数据回测（更稳定，无API限制）
+uv run python backtest_daily.py
+```
 
-# 或者传统方式
-python backtest.py
+**分钟级回测（使用 akshare）：**
+```bash
+# 使用1分钟K线回测（数据可能有限）
+uv run python backtest.py
 ```
 
 回测完成后，会在 `reports/` 目录生成详细的HTML报告。
 
-### 4. 参数优化（可选）
+### 5. 参数优化（可选）
 
 ```bash
 # 使用 uv 运行
@@ -161,7 +177,7 @@ HTML报告包含以下内容：
 
 ## 技术栈
 
-- **Python 3.8+**
+- **Python 3.9+**
 - **pandas** - 数据处理
 - **numpy** - 数值计算
 - **akshare** - 数据获取
