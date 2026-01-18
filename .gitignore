@@ -60,3 +60,4 @@ htmlcov/
 .env.local
 config/*.local.yaml
 config/tushare_config.yaml  # 包含 API token，不提交
+config/tushare_config.yaml
